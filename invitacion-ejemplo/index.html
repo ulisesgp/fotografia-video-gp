@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Invitación de ejemplo | Fotografía y Video GP</title>
+<meta name="theme-color" content="#7A1F2B">
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<script>document.documentElement.classList.add("cerrada")</script>
+<style>
+@font-face { font-family: "Libre Caslon Condensed"; font-weight: 600; font-display: swap; src: url("../fonts/libre-caslon-condensed-600.woff2") format("woff2"); }
+@font-face { font-family: "Hind"; font-weight: 400; font-display: swap; src: url("../fonts/hind-400.woff2") format("woff2"); }
+@font-face { font-family: "Hind"; font-weight: 600; font-display: swap; src: url("../fonts/hind-600.woff2") format("woff2"); }
+:root { --rosa: #F8E3E2; --rosa-hondo: #EFC9CA; --papel: #FFF8F3; --vino: #7A1F2B; --tinta: #3A2326; --oro: #B28A3C; --titulos: "Libre Caslon Condensed", "Times New Roman", serif; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--rosa); scrollbar-width: none; }
+body { color: var(--tinta); font: 400 1.0625rem/1.5 "Hind", system-ui, sans-serif; text-align: center; }
+h1, h2 { font-family: var(--titulos); font-weight: 600; line-height: 1; color: var(--vino); }
+h2 { font-size: 2.3rem; }
+button, .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .55rem 1.4rem .45rem; border: 0; border-radius: .5rem; background: var(--vino); color: #fff; font: 600 1.0625rem/1.2 "Hind", sans-serif; text-decoration: none; cursor: pointer; }
+button:hover, .boton:hover { background: #611721; }
+button.suave { background: none; border: 1.5px solid var(--vino); color: var(--vino); }
+button.suave:hover { background: var(--rosa-hondo); }
+:focus-visible { outline: 3px solid var(--vino); outline-offset: 3px; }
+.bloque { max-width: 30rem; margin-inline: auto; padding: 3rem 1.5rem; }
+.bloque p { margin-top: .75rem; }
+
+/* Escena de apertura: se controla como un video */
+.portada { display: none; }
+.cerrada, .cerrada body { height: 100%; overflow: hidden; }
+.cerrada .portada { --an: min(78vw, 24rem, 60vh); position: fixed; inset: 0; z-index: 5; display: block; overflow: hidden; color: var(--vino); }
+.escena, .camara, .fondo { position: absolute; inset: 0; }
+.escena { background: #E9DCCB; }
+.fondo { top: -10%; width: 100%; height: 110%; object-fit: cover; }
+.portada p { position: absolute; left: 0; right: 0; padding-inline: 1.25rem; }
+.titulo { bottom: calc(50% + var(--an) * .311 + 1.75rem); font: 600 2.1rem/1.05 var(--titulos); }
+.pista { top: calc(50% + var(--an) * .311 + 1.75rem); font-weight: 600; font-size: 1.125rem; }
+.sobre { position: absolute; left: calc(50% - var(--an) / 2); top: calc(50% - var(--an) * .311); display: block; width: var(--an); min-height: 0; height: calc(var(--an) * .6222); padding: 0; border-radius: .2rem; background: none; perspective: 1200px; perspective-origin: 50% 0; box-shadow: 0 3px 5px rgb(70 40 35 / .3), 0 18px 28px rgb(70 40 35 / .35); }
+.sobre:hover { background: none; }
+.sobre:focus-visible { outline-offset: 8px; }
+.en-marcha .sobre { cursor: default; outline: none; }
+.sobre img, .carta { position: absolute; left: 0; width: 100%; }
+.sobre img { height: auto; }
+.solapa { bottom: calc(100% - 1px); transform-origin: bottom; opacity: 0; filter: drop-shadow(0 6px 8px rgb(70 40 35 / .35)); }
+.forro, .bolsillo, .cerrado, .solapa-cerrada { top: 0; }
+.solapa-cerrada { transform-origin: top; }
+.carta { display: grid; place-content: center; gap: .3rem; top: 4%; left: 5%; width: 90%; height: 90%; background: var(--papel); color: var(--vino); box-shadow: 0 2px 8px rgb(58 35 38 / .3); font: 600 calc(var(--an) * .055)/1 var(--titulos); }
+.carta::before { content: ""; position: absolute; inset: .45rem; border: 1px solid var(--oro); }
+.carta b { font-size: 2.5em; font-weight: 600; }
+.petalo { position: absolute; top: 0; left: 0; width: calc(var(--an) * .13); height: auto; opacity: 0; pointer-events: none; }
+.velo { position: absolute; inset: 0; background: var(--rosa); opacity: 0; pointer-events: none; }
+.controles { position: absolute; left: 50%; bottom: 1rem; display: flex; align-items: center; gap: .6rem; width: min(calc(100% - 1.5rem), 30rem); padding: .4rem .5rem; border-radius: .75rem; background: var(--vino); color: #fff; transform: translateX(-50%); }
+.controles[hidden] { display: none; }
+.controles button { flex: none; min-height: 2.75rem; padding: 0 .8rem; background: none; }
+.controles button:hover { background: #611721; }
+.controles :focus-visible { outline-color: #fff; outline-offset: -2px; }
+#pausa { width: 2.75rem; padding: 0; }
+#pausa svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
+.controles input { flex: 1; min-width: 0; min-height: 2.75rem; margin: 0; padding: 0; border: 0; background: none; accent-color: #F3DFA9; cursor: pointer; }
+
+/* Invitación */
+.principal { position: relative; display: grid; align-content: center; justify-items: center; min-height: 100vh; min-height: 100svh; padding: 9rem 1.5rem; overflow: hidden; }
+.principal::before { content: ""; position: absolute; inset: 1rem; border: 1.5px solid var(--oro); border-radius: .5rem; }
+.principal img { position: absolute; width: min(62%, 17rem); height: auto; }
+.arriba { top: .25rem; right: .25rem; }
+.abajo { bottom: .25rem; left: .25rem; transform: scaleX(-1); }
+.principal .xv { font: 600 1.75rem/1.1 var(--titulos); }
+h1 { margin: .2em 0 .25em; font-size: clamp(4.6rem, 27vw, 8rem); letter-spacing: -.02em; }
+h1:focus { outline: none; }
+.fecha { font: 600 1.6rem/1.2 var(--titulos); }
+.baja { position: absolute; bottom: 2.1rem; right: 1.75rem; font-weight: 600; }
+.cuenta { background: var(--vino); color: #fff; }
+.cuenta h2 { color: #fff; }
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: 1.5rem; }
+.numeros strong { display: block; font: 600 2.9rem/1 var(--titulos); font-variant-numeric: tabular-nums; }
+.lugares { display: grid; gap: 2rem; margin: 1.75rem 0; }
+.lugares dt { font: 600 1.5rem/1.1 var(--titulos); color: var(--vino); }
+.lugares dd { margin: .2rem 0 0; }
+.aviso { padding: .8rem 1rem; border-radius: .5rem; background: var(--papel); font-weight: 600; }
+.aviso:empty { display: none; }
+.asistencia { background: var(--rosa-hondo); }
+form { display: grid; gap: 1rem; margin-top: 1.5rem; text-align: left; }
+label { font-weight: 600; }
+input, select { display: block; width: 100%; min-height: 3rem; margin-top: .25rem; padding: .5rem .8rem; border: 1.5px solid var(--vino); border-radius: .5rem; background: #fff; color: inherit; font: 400 1.0625rem "Hind", sans-serif; }
+fieldset { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 0; border: 0; }
+legend { font-weight: 600; }
+fieldset label { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 400; }
+fieldset input { width: 1.35rem; min-height: 1.35rem; margin: 0; accent-color: var(--vino); }
+.muestra { margin-top: 1.5rem; }
+.mensaje { max-width: 19rem; margin: .75rem auto 0 !important; padding: .8rem 1rem; border-radius: .9rem .9rem .9rem .2rem; background: #fff; box-shadow: 0 2px 5px rgb(58 35 38 / .2); text-align: left; }
+.a-lista { display: inline-block; padding: .6rem; color: var(--vino); font-weight: 600; }
+.final .acciones { display: grid; justify-items: center; gap: .85rem; margin-top: 1.5rem; }
+.final a:not(.boton) { padding: .5rem; color: var(--vino); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="portada" id="portada">
+  <div class="escena" id="escena">
+    <div class="camara" id="camara">
+      <picture><source media="(orientation: landscape)" srcset="fondo-ancho.webp"><img class="fondo" src="fondo-alto.webp" alt=""></picture>
+      <button class="sobre" id="sobre" type="button" aria-label="Abrir la invitación de Valeria">
+        <img class="solapa" src="sobre-solapa.webp" alt="" width="900" height="462">
+        <img class="forro" src="sobre-forro.webp" alt="" width="900" height="560">
+        <span class="carta">Mis XV años<b>Valeria</b></span>
+        <img class="bolsillo" src="sobre-bolsillo.webp" alt="" width="900" height="560">
+        <img class="solapa-cerrada" src="sobre-solapa-cerrada.webp" alt="" width="900" height="450">
+        <img class="cerrado" src="sobre-cerrado.webp" alt="" width="900" height="560">
+      </button>
+    </div>
+    <div id="petalos"></div>
+    <p class="titulo">Tienes una invitación</p>
+    <p class="pista">Toca el sobre para abrirla</p>
+    <div class="velo"></div>
+  </div>
+  <div class="controles" id="controles" hidden>
+    <button type="button" id="pausa" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icono-pausa" d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button>
+    <input type="range" id="avance" min="0" max="1000" value="0" aria-label="Avance de la escena">
+    <button type="button" id="saltar">Saltar</button>
+  </div>
+</div>
+
+<main id="invitacion">
+  <section class="principal">
+    <img class="arriba" src="flores-arriba.webp" alt="" width="514" height="309">
+    <p class="xv">Mis XV años</p>
+    <h1 id="nombre" tabindex="-1">Valeria</h1>
+    <p class="fecha">14 de marzo</p>
+    <img class="abajo" src="flores-abajo.webp" alt="" width="478" height="312">
+    <p class="baja" aria-hidden="true">Desliza ↓</p>
+  </section>
+
+  <section class="cuenta"><div class="bloque">
+    <h2>Faltan</h2>
+    <div class="numeros" role="timer" aria-live="off">
+      <div><strong id="d">0</strong>días</div><div><strong id="h">0</strong>horas</div><div><strong id="m">0</strong>min</div><div><strong id="s">0</strong>seg</div>
+    </div>
+  </div></section>
+
+  <section class="bloque">
+    <h2>Quiero que me acompañes</h2>
+    <dl class="lugares">
+      <div><dt>Misa</dt><dd>5:00 p.m.<br>Aquí va el nombre de tu iglesia</dd></div>
+      <div><dt>Fiesta</dt><dd>7:00 p.m.<br>Aquí va el nombre de tu salón</dd></div>
+    </dl>
+    <button type="button" class="suave" id="llegar">Cómo llegar</button>
+    <p class="aviso" id="aviso-mapa" role="status"></p>
+  </section>
+
+  <section class="asistencia"><div class="bloque">
+    <h2>¿Vas a venir?</h2>
+    <form id="confirmar">
+      <label>Tu nombre<input name="nombre" autocomplete="off" maxlength="40" required></label>
+      <fieldset><legend>¿Nos acompañas?</legend>
+        <label><input type="radio" name="va" value="si" checked>Sí voy</label>
+        <label><input type="radio" name="va" value="no">No puedo ir</label></fieldset>
+      <label id="cuantos">¿Cuántos van?<select name="personas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <button>Confirmar asistencia</button>
+    </form>
+    <div id="muestra" role="status"></div>
+  </div></section>
+
+  <section class="bloque final">
+    <h2>¿Quieres una así?</h2>
+    <p>Esta invitación es un ejemplo. El nombre, la fecha y los lugares son inventados.</p>
+    <div class="acciones">
+      <a class="boton" href="https://wa.me/525566802046?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n%20para%20mi%20evento" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <button type="button" class="suave" id="otra">Ver la escena otra vez</button>
+      <a id="volver" href="../#invitaciones">Volver a la página</a>
+    </div>
+  </section>
+</main>
+
+<script src="../lista-ejemplo/lista.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const raiz = document.documentElement, portada = $("portada"), invitacion = $("invitacion");
+const enPagina = window !== window.top;
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+invitacion.inert = true;
+
+// Escena: todos los movimientos duran lo mismo y comparten el reloj. Los tiempos van en milisegundos.
+const TOTAL = 15000, SUAVE = "cubic-bezier(.45, 0, .25, 1)";
+const PAUSA = "M7 5h4v14H7zM14 5h4v14h-4z", SEGUIR = "M8 5v14l11-7z";
+let pistas = [];
+function mover(el, pasos) {
+  const cuadros = pasos.map(([ms, estilo, easing = SUAVE]) => ({ offset: ms / TOTAL, easing, ...estilo }));
+  if (cuadros[0].offset > 0) cuadros.unshift({ ...cuadros[0], offset: 0 });
+  if (cuadros.at(-1).offset < 1) cuadros.push({ ...cuadros.at(-1), offset: 1 });
+  const pista = el.animate(cuadros, { duration: TOTAL, fill: "both" });
+  pista.pause();
+  pistas.push(pista);
+}
+function armar() {
+  const q = (s) => portada.querySelector(s), giro = (g, opacity = 1) => ({ transform: `rotateX(${g}deg)`, opacity });
+  const camara = (y, z) => ({ transform: `translateY(calc(var(--an) * ${y})) scale(${z})` });
+  mover($("camara"), [[0, camara(0, 1)], [3000, camara(0, 1.07)], [6600, camara(.1, 1)], [10600, camara(.14, 1.04)], [14200, camara(.63, 2.1)]]);
+  mover(q(".titulo"), [[0, { opacity: 1 }], [1500, { opacity: 0 }]]);
+  mover(q(".pista"), [[0, { opacity: 1 }], [600, { opacity: 0 }]]);
+  mover(q(".cerrado"), [[2400, { opacity: 1 }], [3000, { opacity: 0 }]]);
+  mover(q(".solapa-cerrada"), [[3000, giro(0), "cubic-bezier(.5, 0, .9, .6)"], [4900, giro(90)], [4901, giro(90, 0)]]);
+  mover(q(".solapa"), [[4899, giro(-90, 0)], [4900, giro(-90), "cubic-bezier(.1, .4, .4, 1)"], [6900, giro(0)]]);
+  mover(q(".carta"), [[6700, { transform: "none" }], [10600, { transform: "translateY(-54%)" }]]);
+  mover(q(".velo"), [[12600, { opacity: 0 }], [13900, { opacity: 1 }]]);
+  mover($("escena"), [[13900, { opacity: 1 }], [TOTAL, { opacity: 0 }]]);
+  // Pétalos: [imagen, inicio, duración, de dónde sale, a dónde llega (en % del ancho), giro]
+  [[1, 0, 7000, 12, 30, 200], [5, 700, 8000, 78, 62, -260], [3, 2200, 7500, 55, 80, 230], [2, 4200, 8000, 88, 70, -190], [6, 5200, 7500, 20, 6, 280], [4, 6400, 7000, 40, 18, -220], [1, 7600, 6000, 70, 90, 210]].forEach(([n, ini, dur, x0, x1, g]) => {
+    const petalo = new Image();
+    petalo.src = `petalo-${n}.webp`; petalo.alt = ""; petalo.className = "petalo";
+    $("petalos").append(petalo);
+    const en = (x, y, a, opacity) => ({ transform: `translate(${x}vw, ${y}vh) rotate(${a}deg) rotateX(${a / 3}deg)`, opacity });
+    mover(petalo, [[ini, en(x0, -25, 0, 1), "ease-in-out"], [ini + dur / 2, en((x0 + x1) / 2 + (x1 > x0 ? 7 : -7), 45, g / 2, 1), "ease-in-out"], [Math.min(ini + dur, TOTAL), en(x1, 115, g, 1)]]);
+  });
+  pistas[0].onfinish = terminar;
+}
+const corriendo = () => pistas[0]?.playState === "running";
+function pintarBoton() {
+  $("icono-pausa").setAttribute("d", corriendo() ? PAUSA : SEGUIR);
+  $("pausa").setAttribute("aria-label", corriendo() ? "Pausar" : "Seguir");
+}
+function seguir() { pistas.forEach((p) => p.play()); pintarBoton(); requestAnimationFrame(reloj); }
+function pausar() { pistas.forEach((p) => p.pause()); pintarBoton(); $("avance").value = pistas[0].currentTime / TOTAL * 1000; }
+function reloj() {
+  if (!corriendo()) return;
+  $("avance").value = pistas[0].currentTime / TOTAL * 1000;
+  requestAnimationFrame(reloj);
+}
+function terminar() {
+  raiz.classList.remove("cerrada");
+  invitacion.inert = false;
+  $("nombre").focus({ preventScroll: true });
+}
+function cerrar() {
+  pistas.forEach((p) => p.cancel());
+  pistas = [];
+  $("petalos").replaceChildren();
+  $("controles").hidden = true;
+  portada.classList.remove("en-marcha");
+  $("avance").value = 0;
+}
+$("sobre").addEventListener("click", () => {
+  if (pistas.length) return;
+  if (quieto) return terminar();
+  portada.classList.add("en-marcha");
+  $("controles").hidden = false;
+  armar();
+  $("pausa").focus({ preventScroll: true });
+  seguir();
+});
+$("escena").addEventListener("click", (e) => {
+  // El toque que abre el sobre no cuenta como pausa
+  if (!pistas.length || pistas[0].currentTime < 300) return;
+  corriendo() ? pausar() : seguir();
+});
+$("pausa").addEventListener("click", () => corriendo() ? pausar() : seguir());
+let ibaCorriendo = false;
+$("avance").addEventListener("pointerdown", () => { ibaCorriendo = corriendo(); });
+$("avance").addEventListener("input", (e) => {
+  const t = Math.min(e.target.value / 1000 * TOTAL, TOTAL - 50);
+  pistas.forEach((p) => { p.pause(); p.currentTime = t; });
+  pintarBoton();
+});
+$("avance").addEventListener("change", () => { if (ibaCorriendo) seguir(); });
+$("saltar").addEventListener("click", terminar);
+$("otra").addEventListener("click", () => {
+  scrollTo(0, 0);
+  cerrar();
+  raiz.classList.add("cerrada");
+  invitacion.inert = true;
+  $("sobre").focus({ preventScroll: true });
+});
+
+// Cuenta regresiva: siempre al próximo 14 de marzo
+function contar() {
+  const hoy = new Date();
+  let fiesta = new Date(hoy.getFullYear(), 2, 14, 17);
+  if (fiesta <= hoy) fiesta = new Date(hoy.getFullYear() + 1, 2, 14, 17);
+  const t = Math.floor((fiesta - hoy) / 1000);
+  $("d").textContent = Math.floor(t / 86400);
+  $("h").textContent = Math.floor(t / 3600) % 24;
+  $("m").textContent = Math.floor(t / 60) % 60;
+  $("s").textContent = t % 60;
+}
+contar();
+setInterval(contar, 1000);
+
+// Es una muestra: no abre mapas ni manda datos a ningún lado
+$("llegar").addEventListener("click", () => { $("aviso-mapa").textContent = "En tu invitación, aquí se abre el mapa con la dirección de tu evento."; });
+$("confirmar").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const datos = new FormData(e.target), va = datos.get("va") === "si", cuantos = va ? Number(datos.get("personas")) : 0;
+  const nombre = datos.get("nombre").trim();
+  const mensaje = va ? `Hola, soy ${nombre}. Confirmo que voy a los XV años de Valeria. ${cuantos === 1 ? "Voy solo yo." : `Vamos ${cuantos} personas.`}` : `Hola, soy ${nombre}. No puedo ir a los XV años de Valeria.`;
+  const caja = document.createElement("div");
+  caja.className = "muestra";
+  const texto = (contenido, clase = "") => { const p = document.createElement("p"); p.className = clase; p.textContent = contenido; caja.append(p); };
+  if (enPagina) {
+    // La página recibe la confirmación y la enseña en la lista de ejemplo
+    parent.postMessage({ tipo: "confirmacion", nombre, cuantos, mensaje }, location.origin);
+    texto("¡Gracias por confirmar!", "aviso");
+    texto("Tu confirmación ya aparece en la página, fuera de este teléfono.");
+  } else {
+    texto("Así le llega por WhatsApp a quien festeja:");
+    texto(mensaje, "mensaje");
+    texto("Esto es una muestra. Aquí no se envió nada.");
+    // También se apunta en la lista de prueba de este navegador
+    Lista.confirmar(nombre, cuantos);
+    const enlace = document.createElement("a");
+    enlace.href = "../lista-ejemplo/";
+    enlace.textContent = "Ver cómo aparece en la lista";
+    enlace.className = "a-lista";
+    caja.append(enlace);
+  }
+  $("muestra").replaceChildren(caja);
+  e.target.reset();
+  $("cuantos").hidden = false;
+});
+$("confirmar").addEventListener("change", (e) => { if (e.target.name === "va") $("cuantos").hidden = e.target.value === "no"; });
+$("volver").hidden = enPagina;
+</script>
+</body>
+</html>
