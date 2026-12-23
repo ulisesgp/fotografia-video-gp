@@ -110,7 +110,7 @@ const abrirPregunta = () => {
   const destino = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
   if (destino && destino.matches("details")) destino.open = true;
 };
-document.querySelectorAll('a[href="#sesion"]').forEach((a) => a.addEventListener("click", () => { document.getElementById("sesion").open = true; }));
+document.querySelectorAll('a[href="#pregunta-sesion"]').forEach((a) => a.addEventListener("click", () => { document.getElementById("pregunta-sesion").open = true; }));
 addEventListener("hashchange", abrirPregunta);
 abrirPregunta();
 
