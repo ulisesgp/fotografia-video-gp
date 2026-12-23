@@ -61,6 +61,7 @@
   <symbol id="i-sesion" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="9.5" r="2.5"/><path d="M7.5 17a4.5 4.5 0 0 1 9 0"/></symbol>
   <symbol id="i-cel" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
   <symbol id="i-taza" viewBox="0 0 24 24"><path d="M10 2v2M14 2v2M6 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
   </g>
 </svg>
@@ -71,9 +72,17 @@
   <a class="marca" href="#inicio"><img src="img/logo-gp.webp" alt="" width="440" height="223"><span>Fotografía y Video GP</span></a>
   <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu"><svg class="icono" aria-hidden="true"><use href="#i-menu"/></svg><span>Menú</span></button>
   <nav id="menu" aria-label="Principal">
-    <a href="#servicios">Servicios</a>
+    <div class="con-lista">
+      <button class="abrir-lista" type="button" aria-expanded="false" aria-controls="menu-servicios">Servicios <svg class="icono" aria-hidden="true"><use href="#i-abajo"/></svg></button>
+      <ul id="menu-servicios">
+        <li><a href="#trabajo">Video de tu evento</a></li>
+        <li><a href="#fotos">Fotografía de eventos</a></li>
+        <li><a href="#sesion">Sesión de fotos</a></li>
+        <li><a href="#invitaciones">Invitaciones digitales</a></li>
+        <li><a href="#tazas">Tazas personalizadas</a></li>
+      </ul>
+    </div>
     <a href="#trabajo">Nuestro trabajo</a>
-    <a href="#tazas">Tazas</a>
     <a href="#preguntas">Preguntas</a>
     <a href="#ubicacion">Dónde estamos</a>
     <a href="#contacto">Contacto</a>

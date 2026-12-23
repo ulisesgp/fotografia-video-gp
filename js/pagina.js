@@ -1,14 +1,25 @@
 // Menú en celular
 const botonMenu = document.querySelector(".abrir-menu");
 const menu = document.getElementById("menu");
-const cerrarMenu = () => { menu.classList.remove("abierto"); botonMenu.setAttribute("aria-expanded", "false"); };
+const botonLista = menu.querySelector(".abrir-lista");
+const verLista = (abierta) => botonLista.setAttribute("aria-expanded", String(abierta));
+const listaAbierta = () => botonLista.getAttribute("aria-expanded") === "true";
+const cerrarMenu = () => { verLista(false); menu.classList.remove("abierto"); botonMenu.setAttribute("aria-expanded", "false"); };
 botonMenu.addEventListener("click", () => {
   const abierto = menu.classList.toggle("abierto");
   botonMenu.setAttribute("aria-expanded", String(abierto));
+  verLista(abierto); // en celular los servicios se ven desde que se abre el menú
+});
+botonLista.addEventListener("click", () => verLista(!listaAbierta()));
+document.addEventListener("click", (e) => { if (!menu.classList.contains("abierto") && !e.target.closest(".con-lista")) verLista(false); });
+botonLista.parentElement.addEventListener("focusout", (e) => {
+  if (!menu.classList.contains("abierto") && e.relatedTarget && !e.relatedTarget.closest(".con-lista")) verLista(false);
 });
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) cerrarMenu(); });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && menu.classList.contains("abierto")) { cerrarMenu(); botonMenu.focus(); }
+  if (e.key !== "Escape") return;
+  if (menu.classList.contains("abierto")) { cerrarMenu(); botonMenu.focus(); }
+  else if (listaAbierta()) { verLista(false); botonLista.focus(); }
 });
 
 // Los videos se cargan solo al tocarlos, para que la página abra rápido
